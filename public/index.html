@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YAYA LUA LICENSE</title>
+<style>
+:root{--navy:#071b3a;--blue:#1769e0;--cyan:#39b9ff;--bg:#f2f6fc;--ink:#132746;--muted:#71819a;--line:#e2eaf5}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:700}
+button.secondary{background:#e9f1ff;color:#1758b8}button.danger{background:#fff0f0;color:#c33342}button.small{padding:7px 10px;font-size:12px}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top right,#1a79ef,#071b3a 65%)}
+.login{width:min(420px,100%);background:white;border-radius:22px;padding:30px;box-shadow:0 25px 80px #001b4538}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#1769e0,#39b9ff);display:grid;place-items:center;color:white;font-size:22px;font-weight:900}
+h1{font-size:23px;margin:16px 0 5px}.sub{color:var(--muted);font-size:13px}
+.field{display:grid;gap:7px;margin:16px 0}.field label{font-size:12px;font-weight:800;color:#526783}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:#5a9af3;box-shadow:0 0 0 3px #1769e018}
+.full{width:100%}.error{color:#c33342;font-size:13px;margin-top:10px}
+#app{display:none;min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:235px;background:var(--navy);padding:24px 16px;color:#fff}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.4px;padding:0 8px 28px}.brand .logo{width:38px;height:38px}
+.nav-label{font-size:10px;color:#7f9abd;font-weight:800;letter-spacing:1.5px;padding:12px 10px}
+.nav-item{padding:12px 13px;border-radius:10px;color:#c5d6ef;font-size:14px;margin:4px 0;cursor:pointer}.nav-item.active,.nav-item:hover{background:#123c70;color:#fff}
+.side-bottom{position:absolute;bottom:20px;left:16px;right:16px;color:#91a9ca;font-size:12px}
+main{margin-left:235px;padding:28px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+.top h2{margin:0;font-size:24px}.top p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 20px #1d477508}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}.stat strong{display:block;font-size:27px;margin-top:9px}
+.panel{margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h3{margin:0;font-size:16px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.search{max-width:260px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{color:#7586a0;font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+.keyhint{font-family:ui-monospace,monospace;font-weight:800;color:#145cc0}.pill{border-radius:30px;padding:5px 9px;font-size:10px;font-weight:900;background:#e7f8ee;color:#168348}.pill.banned,.pill.revoked{background:#fff0f0;color:#c33342}.pill.expired{background:#fff5df;color:#a36a00}
+.modal{position:fixed;inset:0;background:#061a36a6;display:none;place-items:center;padding:18px;z-index:5}.modal-card{width:min(460px,100%);background:#fff;border-radius:18px;padding:22px}.modal-card h3{margin:0 0 8px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.key-output{background:#eff6ff;border:1px dashed #6aa5f5;border-radius:12px;padding:14px;font:700 14px ui-monospace,monospace;word-break:break-all;margin:12px 0}
+.toast{position:fixed;right:20px;bottom:20px;background:#092b56;color:white;padding:12px 16px;border-radius:11px;display:none;z-index:9;font-size:13px}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+@media(max-width:850px){.sidebar{width:65px;padding:16px 8px}.brand{padding:0 5px 25px}.brand span,.nav-label,.nav-item span,.side-bottom{display:none}.nav-item{text-align:center;font-size:0}.nav-item:before{content:"•";font-size:22px}.nav-item.active:before{color:#fff}main{margin-left:65px;padding:18px 12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start}.top h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="login-wrap"><section class="login">
+ <div class="logo">Y</div><h1>YAYA LUA LICENSE</h1><div class="sub">Secure administrator access</div>
+ <form id="loginForm"><div class="field"><label>USERNAME</label><input id="username" autocomplete="username" required></div>
+ <div class="field"><label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" required></div>
+ <button class="full">Sign in to dashboard</button><div id="loginError" class="error"></div></form>
+</section></div>
+<div id="app">
+<aside class="sidebar"><div class="brand"><div class="logo">Y</div><span>YAYA LICENSE</span></div>
+ <div class="nav-label">WORKSPACE</div><div class="nav-item active" onclick="showSection('dashboard')">▦ <span>Dashboard</span></div>
+ <div class="nav-item" onclick="showSection('licenses')">⌑ <span>License Keys</span></div>
+ <div class="side-bottom">YAYA LICENSE PANEL<br>PostgreSQL connected</div></aside>
+<main><header class="top"><div><h2 id="pageTitle">Dashboard</h2><p>Manage Lua software licenses</p></div><button class="secondary" onclick="logout()">Log out</button></header>
+<section id="dashboardSection"><div class="stats">
+ <div class="stat"><span>TOTAL KEYS</span><strong id="total">0</strong></div><div class="stat"><span>ACTIVE</span><strong id="active">0</strong></div>
+ <div class="stat"><span>BANNED</span><strong id="banned">0</strong></div><div class="stat"><span>EXPIRED / REVOKED</span><strong id="expired">0</strong></div>
+ </div><div class="panel"><div class="panel-head"><h3>Recent license keys</h3><button class="small" onclick="showSection('licenses')">Manage keys</button></div><div class="sub">Use the License Keys page to generate and manage licenses.</div></div></section>
+<section id="licensesSection" style="display:none"><div class="panel">
+ <div class="panel-head"><h3>License keys</h3><div class="actions"><input class="search" id="search" placeholder="Search key / product / note" oninput="loadKeys()"><button onclick="openCreate()">+ Generate key</button></div></div>
+ <div class="table-wrap"><table><thead><tr><th>Key hint</th><th>Product</th><th>Status</th><th>Devices</th><th>Expiry</th><th>Created</th><th>Actions</th></tr></thead><tbody id="keysBody"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody></table></div>
+ </div></section>
+</main></div>
+<div class="modal" id="createModal"><div class="modal-card"><h3>Generate new key</h3><div class="sub">Create a license for your Lua software.</div>
+ <form id="createForm"><div class="field"><label>PRODUCT NAME</label><input id="product" value="LUA-SCRIPT" maxlength="80" required></div>
+ <div class="field"><label>VALIDITY</label><select id="days"><option value="1">1 day</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">365 days</option><option value="0">Lifetime</option></select></div>
+ <div class="field"><label>MAX DEVICES (1–20)</label><input id="maxDevices" type="number" min="1" max="20" value="1" required></div>
+ <div class="field"><label>NOTE (OPTIONAL)</label><input id="note" maxlength="250" placeholder="Customer / order note"></div>
+ <div class="modal-actions"><button type="button" class="secondary" onclick="closeCreate()">Cancel</button><button>Generate</button></div></form></div></div>
+<div class="modal" id="keyModal"><div class="modal-card"><h3>Key created</h3><p class="sub">Copy it now. The full key is shown only once.</p><div id="newKey" class="key-output"></div><button class="full" onclick="copyKey()">Copy key</button><div class="modal-actions"><button class="secondary" onclick="closeKey()">Close</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+async function api(url,opts={}){const r=await fetch(url,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(opts.headers||{})},...opts});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||d.message||'Request failed');return d}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function showLogin(){$('loginView').style.display='grid';$('app').style.display='none'}
+function showApp(){$('loginView').style.display='none';$('app').style.display='block';loadStats()}
+async function checkLogin(){try{await api('/admin/me');showApp()}catch{showLogin()}}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginError').textContent='';try{await api('/admin/login',{method:'POST',body:JSON.stringify({username:$('username').value,password:$('password').value})});$('password').value='';showApp()}catch(err){$('loginError').textContent=err.message}};
+async function logout(){await api('/admin/logout',{method:'POST'});showLogin()}
+function showSection(name){$('dashboardSection').style.display=name==='dashboard'?'block':'none';$('licensesSection').style.display=name==='licenses'?'block':'none';$('pageTitle').textContent=name==='dashboard'?'Dashboard':'License Keys';document.querySelectorAll('.nav-item').forEach((n,i)=>n.classList.toggle('active',i===(name==='dashboard'?0:1)));if(name==='licenses')loadKeys()}
+async function loadStats(){try{const d=await api('/admin/stats');['total','active','banned','expired'].forEach(k=>$(k).textContent=d[k]??0)}catch(e){toast(e.message)}}
+function openCreate(){$('createModal').style.display='grid'}function closeCreate(){$('createModal').style.display='none'}
+$('createForm').onsubmit=async e=>{e.preventDefault();try{const d=await api('/admin/licenses',{method:'POST',body:JSON.stringify({product:$('product').value,days:Number($('days').value),maxDevices:Number($('maxDevices').value),note:$('note').value})});closeCreate();$('newKey').textContent=d.key;$('keyModal').style.display='grid';loadKeys();loadStats()}catch(err){toast(err.message)}};
+function closeKey(){$('keyModal').style.display='none'}async function copyKey(){await navigator.clipboard.writeText($('newKey').textContent);toast('Key copied')}
+function fmtDate(v){if(!v)return 'Lifetime';const d=new Date(v);return d.toLocaleDateString()}
+async function action(id,kind){try{if(kind==='delete'&&!confirm('Delete this key permanently?'))return;if(kind==='reset'&&!confirm('Reset all device bindings for this key?'))return;
+ if(kind==='delete')await api('/admin/licenses/'+id,{method:'DELETE'});
+ if(kind==='reset')await api('/admin/licenses/'+id+'/reset-devices',{method:'POST'});
+ if(kind==='ban'||kind==='activate'||kind==='revoke')await api('/admin/licenses/'+id+'/status',{method:'PATCH',body:JSON.stringify({status:kind==='ban'?'banned':kind==='activate'?'active':'revoked'})});
+ toast('Updated');loadKeys();loadStats()}catch(e){toast(e.message)}}
+async function loadKeys(){try{const rows=await api('/admin/licenses?search='+encodeURIComponent($('search').value||''));$('keysBody').innerHTML=rows.length?rows.map(x=>{const expired=x.expires_at&&new Date(x.expires_at)<new Date();const state=expired?'expired':x.status;return `<tr><td class="keyhint">••••-${esc(x.key_hint)}</td><td>${esc(x.product)}</td><td><span class="pill ${state}">${state.toUpperCase()}</span></td><td>${x.device_count}/${x.max_devices}</td><td>${fmtDate(x.expires_at)}</td><td>${fmtDate(x.created_at)}</td><td><div class="actions"><button class="small secondary" onclick="action(${x.id},'reset')">Reset</button>${x.status==='banned'?`<button class="small" onclick="action(${x.id},'activate')">Unban</button>`:`<button class="small secondary" onclick="action(${x.id},'ban')">Ban</button>`}<button class="small danger" onclick="action(${x.id},'delete')">Delete</button></div></td></tr>`}).join(''):'<tr><td colspan="7" class="empty">No keys found.</td></tr>'}catch(e){$('keysBody').innerHTML='<tr><td colspan="7" class="empty">Could not load keys. Please log in again.</td></tr>'}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+checkLogin();
+</script>
+</body></html>
