@@ -1,0 +1,29 @@
+databases:
+  - name: yaya-license-db
+    databaseName: yaya_license
+    user: yaya_license_user
+    plan: free
+
+services:
+  - type: web
+    name: yaya-lua-license
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_NAME
+        value: YAYA LUA LICENSE
+      - key: DATABASE_URL
+        fromDatabase:
+          name: yaya-license-db
+          property: connectionString
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
